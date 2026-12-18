@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Style Swagg | Barbería &amp; Peluquería</title>
+  <link rel="icon" type="image/jpeg" href="./img/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    /* Logo en navbar, hero y footer */
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .brand-logo img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #0b0b0c;
+      border: 1px solid var(--accent, #d4a853);
+    }
+    .hero-logo {
+      width: 150px;
+      height: auto;
+      max-height: 150px;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 1px solid var(--accent, #d4a853);
+      margin-bottom: 1.2rem;
+      background: #0b0b0c;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Encuadre para fotos verticales en equipo */
+    .team-card .team-photo {
+      aspect-ratio: auto;
+      height: auto;
+      max-height: 540px;
+      background: #0b0b0c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .team-photo img {
+      width: 100%;
+      height: auto;
+      max-height: 540px;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    /* Fondo de foto en Ubicación + GPS visible */
+    .location-bg {
+      position: relative;
+      background: url('./img/lapaz.jpg') center / cover no-repeat;
+      overflow: hidden;
+    }
+    .location-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(11, 11, 12, 0.82) 0%, rgba(11, 11, 12, 0.92) 100%);
+      z-index: 0;
+    }
+    .location-bg .container {
+      position: relative;
+      z-index: 1;
+    }
+    .map-box {
+      position: relative;
+      z-index: 1;
+      background: var(--card, #18181c);
+    }
+    .map-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: none;
+    }
+
+    /* Estilos del formulario de reserva */
+    .btn {
+      border: none;
+      font-family: inherit;
+    }
+    .btn-link {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      color: var(--accent, #d4a853);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-link:hover {
+      text-decoration: underline;
+    }
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 99999;
+    }
+    .modal-overlay.active {
+      display: flex;
+    }
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      background: var(--card, #18181c);
+      border: 1px solid var(--border, #2a2a30);
+      border-radius: 12px;
+      padding: 2rem;
+      color: var(--text, #f4f4f5);
+    }
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.2rem;
+      background: none;
+      border: none;
+      color: var(--muted, #a1a1aa);
+      font-size: 1.8rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .modal-close:hover {
+      color: #fff;
+    }
+    .modal-card h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.9rem;
+      text-transform: uppercase;
+      margin-top: 0.2rem;
+    }
+    .modal-subtitle {
+      color: var(--muted, #a1a1aa);
+      font-size: 0.92rem;
+      margin-bottom: 1.4rem;
+    }
+    .booking-form {
+      display: grid;
+      gap: 1rem;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      background: var(--bg, #0b0b0c);
+      border: 1px solid var(--border, #2a2a30);
+      border-radius: 6px;
+      color: var(--text, #f4f4f5);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent, #d4a853);
+    }
+    .form-group input[readonly] {
+      color: var(--accent, #d4a853);
+      font-weight: 600;
+    }
+    @media (max-width: 500px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVEGACIÓN -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-content">
+      <a href="#inicio" class="logo brand-logo">
+        <img src="./img/logo.jpg" alt="Logo Style Swagg" />
+        <span>STYLE <span>SWAGG</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#galeria">Galería</a>
+        <a href="#ubicacion">Ubicación</a>
+        <button type="button" class="btn btn-primary btn-sm open-booking" data-servicio="Turno general">Reservar turno</button>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <img src="./img/logo.jpg" alt="Logo Style Swagg" class="hero-logo" />
+      <span class="badge">Est. 2026 — La Paz, Córdoba</span>
+      <h1>STYLE <span>SWAGG</span></h1>
+      <p class="hero-subtitle">Tu mejor versión en Style Swagg. Peluquería y barbería donde el corte perfecto se encuentra con tu propio estilo.</p>
+      <div class="hero-buttons">
+        <button type="button" class="btn btn-primary open-booking" data-servicio="Turno general">Reservar turno</button>
+        <a href="#servicios" class="btn btn-outline">Ver servicios</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="section" id="servicios">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Mis servicios</span>
+        <h2>¿Qué te hacemos hoy?</h2>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card">
+          <div class="service-top">
+            <h3>Corte de pelo</h3>
+            <span class="price">$8.000</span>
+          </div>
+          <p>Fade, clásico, mullet o diseño a medida. Incluye perfilado de cejas gratis.</p>
+          <button type="button" class="btn-link open-booking" data-servicio="Corte de pelo ($8.000)">Reservar turno →</button>
+        </article>
+
+        <article class="service-card featured">
+          <span class="popular-tag">Más elegido</span>
+          <div class="service-top">
+            <h3>El Combo</h3>
+            <span class="price">$11.000</span>
+          </div>
+          <p>Corte de pelo + perfilado y diseño de barba con toalla caliente. Cejas incluidas.</p>
+          <button type="button" class="btn btn-primary btn-block open-booking" data-servicio="El Combo - Corte + Barba ($11.000)">Reservar turno</button>
+        </article>
+
+        <article class="service-card">
+          <div class="service-top">
+            <h3>Barba</h3>
+            <span class="price">$5.000</span>
+          </div>
+          <p>Perfilado, rebaje y diseño a navaja para que salgas impecable.</p>
+          <button type="button" class="btn-link open-booking" data-servicio="Barba ($5.000)">Reservar turno →</button>
+        </article>
+      </div>
+
+      <!-- HORARIOS -->
+      <div class="hours-bar">
+        <div class="hours-title">Horarios de atención</div>
+        <div class="hours-item"><strong>Miércoles a Sábado:</strong> 16:30 a 20:00 hs</div>
+        <div class="hours-item closed"><strong>Domingo a Martes:</strong> Cerrado</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section class="section section-dark" id="galeria">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Galería</span>
+        <h2>Algunas ideas de cortes</h2>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="./img/santino%204.jpg" alt="Corte con diseño de líneas Style Swagg" />
+        </div>
+        <div class="gallery-item">
+          <img src="./img/santino%203.jpg" alt="Degradado prolijo en nuca Style Swagg" />
+        </div>
+        <div class="gallery-item">
+          <img src="./img/santino%202.jpg" alt="Fade con diseño en barbería Style Swagg" />
+        </div>
+        <div class="gallery-item">
+          <img src="./img/santino%201.jpg" alt="Corte burst fade con líneas Style Swagg" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPO -->
+  <section class="section" id="equipo">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">El team</span>
+        <h2>Conocé al equipo</h2>
+        <p class="section-desc">Acá no se repite el mismo corte para todos: buscamos el estilo que mejor te queda, con detalle, buena música y trato cercano.</p>
+      </div>
+
+      <div class="team-grid">
+        <article class="team-card">
+          <div class="team-photo">
+            <img src="./img/santino%20messi.jpg" alt="Santino Barbero Fundador" />
+          </div>
+          <div class="team-info">
+            <h3>Santino</h3>
+            <span class="role">Barbero / Fundador</span>
+            <div class="team-actions">
+              <button type="button" class="btn btn-primary btn-sm open-booking" data-servicio="Turno con Santino">Reservar turno</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- UBICACIÓN -->
+  <section class="section section-dark location-bg" id="ubicacion">
+    <div class="location-overlay"></div>
+    <div class="container location-grid">
+      <div class="location-info">
+        <span class="section-tag">Dónde estamos</span>
+        <h2>Encontranos en La Paz</h2>
+        <p class="section-desc">Vení, sentate, y salí con el estilo que buscabas.</p>
+
+        <ul class="contact-list">
+          <li><strong>Dirección:</strong> Calle San Juan entre RP14 y 25 de Mayo, La Paz, Córdoba</li>
+          <li><strong>WhatsApp:</strong> <a href="https://wa.me/5493544656248" target="_blank">3544-656248</a></li>
+          <li><strong>Miércoles a Sábado:</strong> 16:30 a 20:00 hs</li>
+          <li><strong>Domingo a Martes:</strong> Cerrado</li>
+        </ul>
+
+        <div class="hero-buttons">
+          <button type="button" class="btn btn-primary open-booking" data-servicio="Turno general">Reservar turno</button>
+          <a href="https://www.google.com/maps/search/?api=1&query=Calle+San+Juan+entre+RP14+y+25+de+Mayo,+La+Paz,+C%C3%B3rdoba" target="_blank" class="btn btn-outline">Cómo llegar</a>
+        </div>
+      </div>
+
+      <div class="map-box">
+        <iframe
+          title="Mapa de ubicación Style Swagg"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=-65.0600%2C-32.2350%2C-65.0250%2C-32.2050&amp;layer=mapnik"
+          loading="lazy"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#inicio" class="logo brand-logo">
+          <img src="./img/logo.jpg" alt="Logo Style Swagg" />
+          <span>STYLE <span>SWAGG</span></span>
+        </a>
+        <p class="footer-text">Peluquería y barbería. Vení, sentate, y salí con el estilo que buscabas.</p>
+      </div>
+
+      <div>
+        <h4>Navegación</h4>
+        <ul class="footer-links">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#equipo">Equipo</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#ubicacion">Ubicación</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contacto</h4>
+        <ul class="footer-links">
+          <li>Calle San Juan entre RP14 y 25 de Mayo</li>
+          <li>La Paz, Córdoba</li>
+          <li><a href="https://wa.me/5493544656248" target="_blank">3544-656248</a></li>
+          <li>Mié-Sáb: 16:30 a 20:00 hs</li>
+          <li>Dom-Mar: Cerrado</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 Style Swagg Barbería — Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- MODAL DE RESERVA -->
+  <div class="modal-overlay" id="bookingModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="closeModal" aria-label="Cerrar">&times;</button>
+      <span class="section-tag">Style Swagg</span>
+      <h3 id="modalTitle">Reservar turno</h3>
+      <p class="modal-subtitle">Completá tus datos para continuar por WhatsApp.</p>
+
+      <form id="bookingForm" class="booking-form">
+        <div class="form-group">
+          <label for="servicio">Servicio / Barbero</label>
+          <input type="text" id="servicio" name="servicio" readonly />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nombre">Nombre *</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required />
+          </div>
+          <div class="form-group">
+            <label for="apellido">Apellido *</label>
+            <input type="text" id="apellido" name="apellido" placeholder="Tu apellido" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="telefono">Teléfono / WhatsApp *</label>
+          <input type="tel" id="telefono" name="telefono" placeholder="Ej: 3544-123456" required />
+        </div>
+
+        <div class="form-group">
+          <label for="notas">Notas (opcional)</label>
+          <textarea id="notas" name="notas" rows="3" placeholder="Día/horario preferido, tipo de corte, etc."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Continuar al WhatsApp →</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const WHATSAPP_NUMBER = '5493544656248';
+      const modal = document.getElementById('bookingModal');
+      const closeBtn = document.getElementById('closeModal');
+      const form = document.getElementById('bookingForm');
+      const servicioInput = document.getElementById('servicio');
+
+      function abrirModal(servicio) {
+        servicioInput.value = servicio || 'Turno general';
+        modal.classList.add('active');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function cerrarModal() {
+        modal.classList.remove('active');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.open-booking').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          abrirModal(btn.getAttribute('data-servicio'));
+        });
+      });
+
+      closeBtn.addEventListener('click', cerrarModal);
+
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) cerrarModal();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+          cerrarModal();
+        }
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const servicio = servicioInput.value.trim();
+        const nombre = document.getElementById('nombre').value.trim();
+        const apellido = document.getElementById('apellido').value.trim();
+        const telefono = document.getElementById('telefono').value.trim();
+        const notas = document.getElementById('notas').value.trim();
+
+        let mensaje = 'Hola Style Swagg! Quiero reservar un turno.\n';
+        mensaje += '\n*Servicio:* ' + servicio;
+        mensaje += '\n*Nombre:* ' + nombre + ' ' + apellido;
+        mensaje += '\n*Teléfono/WhatsApp:* ' + telefono;
+        if (notas) {
+          mensaje += '\n*Notas:* ' + notas;
+        }
+
+        const url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(mensaje);
+        const nuevaVentana = window.open(url, '_blank');
+        if (!nuevaVentana) {
+          window.location.href = url;
+        }
+
+        form.reset();
+        cerrarModal();
+      });
+    });
+  </script>
+</body>
+</html>
