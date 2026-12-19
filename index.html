@@ -4,6 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Style Swagg | Barbería &amp; Peluquería</title>
+  <meta name="description" content="Peluquería y barbería en La Paz, Córdoba. Cortes, barba y combos. Reservá tu turno online." />
+
+  <!-- Open Graph / WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://styleswagg.com.ar/" />
+  <meta property="og:title" content="Style Swagg | Barbería &amp; Peluquería" />
+  <meta property="og:description" content="Cortes, barba y estilo en La Paz, Córdoba. Reservá tu turno online." />
+  <meta property="og:image" content="https://styleswagg.com.ar/img/logo.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:locale" content="es_AR" />
+
+  <!-- Twitter / Vista previa alternativa -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Style Swagg | Barbería &amp; Peluquería" />
+  <meta name="twitter:description" content="Cortes, barba y estilo en La Paz, Córdoba. Reservá tu turno online." />
+  <meta name="twitter:image" content="https://styleswagg.com.ar/img/logo.jpg" />
+
   <link rel="icon" type="image/jpeg" href="./img/logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -362,158 +379,3 @@
           title="Mapa de ubicación Style Swagg"
           src="https://www.openstreetmap.org/export/embed.html?bbox=-65.0600%2C-32.2350%2C-65.0250%2C-32.2050&amp;layer=mapnik"
           loading="lazy"
-        ></iframe>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container footer-grid">
-      <div>
-        <a href="#inicio" class="logo brand-logo">
-          <img src="./img/logo.jpg" alt="Logo Style Swagg" />
-          <span>STYLE <span>SWAGG</span></span>
-        </a>
-        <p class="footer-text">Peluquería y barbería. Vení, sentate, y salí con el estilo que buscabas.</p>
-      </div>
-
-      <div>
-        <h4>Navegación</h4>
-        <ul class="footer-links">
-          <li><a href="#inicio">Inicio</a></li>
-          <li><a href="#servicios">Servicios</a></li>
-          <li><a href="#equipo">Equipo</a></li>
-          <li><a href="#galeria">Galería</a></li>
-          <li><a href="#ubicacion">Ubicación</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4>Contacto</h4>
-        <ul class="footer-links">
-          <li>Calle San Juan entre RP14 y 25 de Mayo</li>
-          <li>La Paz, Córdoba</li>
-          <li><a href="https://wa.me/5493544656248" target="_blank">3544-656248</a></li>
-          <li>Mié-Sáb: 16:30 a 20:00 hs</li>
-          <li>Dom-Mar: Cerrado</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="container footer-bottom">
-      <p>© 2026 Style Swagg Barbería — Todos los derechos reservados.</p>
-    </div>
-  </footer>
-
-  <!-- MODAL DE RESERVA -->
-  <div class="modal-overlay" id="bookingModal" aria-hidden="true">
-    <div class="modal-card" role="dialog" aria-labelledby="modalTitle">
-      <button type="button" class="modal-close" id="closeModal" aria-label="Cerrar">&times;</button>
-      <span class="section-tag">Style Swagg</span>
-      <h3 id="modalTitle">Reservar turno</h3>
-      <p class="modal-subtitle">Completá tus datos para continuar por WhatsApp.</p>
-
-      <form id="bookingForm" class="booking-form">
-        <div class="form-group">
-          <label for="servicio">Servicio / Barbero</label>
-          <input type="text" id="servicio" name="servicio" readonly />
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="nombre">Nombre *</label>
-            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required />
-          </div>
-          <div class="form-group">
-            <label for="apellido">Apellido *</label>
-            <input type="text" id="apellido" name="apellido" placeholder="Tu apellido" required />
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="telefono">Teléfono / WhatsApp *</label>
-          <input type="tel" id="telefono" name="telefono" placeholder="Ej: 3544-123456" required />
-        </div>
-
-        <div class="form-group">
-          <label for="notas">Notas (opcional)</label>
-          <textarea id="notas" name="notas" rows="3" placeholder="Día/horario preferido, tipo de corte, etc."></textarea>
-        </div>
-
-        <button type="submit" class="btn btn-primary btn-block">Continuar al WhatsApp →</button>
-      </form>
-    </div>
-  </div>
-
-  <script src="script.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      const WHATSAPP_NUMBER = '5493544656248';
-      const modal = document.getElementById('bookingModal');
-      const closeBtn = document.getElementById('closeModal');
-      const form = document.getElementById('bookingForm');
-      const servicioInput = document.getElementById('servicio');
-
-      function abrirModal(servicio) {
-        servicioInput.value = servicio || 'Turno general';
-        modal.classList.add('active');
-        modal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-      }
-
-      function cerrarModal() {
-        modal.classList.remove('active');
-        modal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-      }
-
-      document.querySelectorAll('.open-booking').forEach(function (btn) {
-        btn.addEventListener('click', function (e) {
-          e.preventDefault();
-          abrirModal(btn.getAttribute('data-servicio'));
-        });
-      });
-
-      closeBtn.addEventListener('click', cerrarModal);
-
-      modal.addEventListener('click', function (e) {
-        if (e.target === modal) cerrarModal();
-      });
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && modal.classList.contains('active')) {
-          cerrarModal();
-        }
-      });
-
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-
-        const servicio = servicioInput.value.trim();
-        const nombre = document.getElementById('nombre').value.trim();
-        const apellido = document.getElementById('apellido').value.trim();
-        const telefono = document.getElementById('telefono').value.trim();
-        const notas = document.getElementById('notas').value.trim();
-
-        let mensaje = 'Hola Style Swagg! Quiero reservar un turno.\n';
-        mensaje += '\n*Servicio:* ' + servicio;
-        mensaje += '\n*Nombre:* ' + nombre + ' ' + apellido;
-        mensaje += '\n*Teléfono/WhatsApp:* ' + telefono;
-        if (notas) {
-          mensaje += '\n*Notas:* ' + notas;
-        }
-
-        const url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(mensaje);
-        const nuevaVentana = window.open(url, '_blank');
-        if (!nuevaVentana) {
-          window.location.href = url;
-        }
-
-        form.reset();
-        cerrarModal();
-      });
-    });
-  </script>
-</body>
-</html>
